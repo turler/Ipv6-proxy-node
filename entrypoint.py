@@ -3,7 +3,7 @@
 
 Runs inside a host-network container with NET_ADMIN on bamboo.
 - Detects the LAN interface's current global IPv6 /64 prefix.
-- Assigns 11 managed addresses (::b001-::b011) to that interface.
+- Assigns 12 managed addresses (::b001-::b012) to that interface.
 - Generates a 3proxy config: per exit, SOCKS5 port 3000i and HTTP port
   3100i (forced IPv6 egress via that exit's address), bound to the LAN
   IPv4 and the Tailscale IPv4. No authentication (owner decision
@@ -25,7 +25,7 @@ import sys
 import time
 
 DATA = "/data"
-SUFFIXES = [0xB001, 0xB002, 0xB003, 0xB004, 0xB005, 0xB006, 0xB007, 0xB008, 0xB009, 0xB010, 0xB011]
+SUFFIXES = [0xB001, 0xB002, 0xB003, 0xB004, 0xB005, 0xB006, 0xB007, 0xB008, 0xB009, 0xB010, 0xB011, 0xB012]
 SOCKS_BASE = 30000
 HTTP_BASE = 31000
 
